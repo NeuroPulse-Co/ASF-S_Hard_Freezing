@@ -29,4 +29,9 @@
 - name: Dr. Charith Chitraranjan
   short: Charith Chitraranjan
   github: null
-  role: supervisor
+  role: supervisor                   # internal supervisor, University of Moratuwa
+
+- name: Prof. Varuna de Silva
+  short: Varuna de Silva
+  github: null
+  role: supervisor-external          # external supervisor, Aston University
