@@ -38,3 +38,21 @@
   question: How does our framework compare with established continual learning methods, and what is the final story we report?
   repos: []
   owner: TBD
+
+- id: W6
+  title: Effective AFC
+  question: Can a validated measure of functional connectivity inside a network (effective AFC) guide which units to keep, share and freeze across tasks?
+  repos: [eAFC]
+  owner: TBD
+
+- id: W7
+  title: Excitability for continual learning
+  question: Can one slow, self-regulating excitability state per unit decide where new tasks are learned, link related tasks, protect what is in use and keep the network able to learn, without task labels?
+  repos: [Excitability-CL]
+  owner: TBD
+
+- id: W8
+  title: Learning in the wild
+  question: Can a small device keep learning from what it sees, without labels and without a server, and know when its own learning is making it worse?
+  repos: [Edge-CL]
+  owner: TBD
