@@ -1,0 +1,11 @@
+# Split-CIFAR-10 2×5 with Conv2Net: the DEVELOPMENT backbone. Its per-task head reads 16384 features
+# (82K parameters per 5-class task, against about 19K in both convolutions), so head-only recovery is a strong
+# linear probe whatever units are kept. Use Conv6Net for results (docs/design.md, finding 2).
+benchmark: split_cifar10
+n_tasks: 2
+classes_per_task: 5
+val_fraction: 0.1
+model: conv2net
+scorer: pgi_aligned
+alloc: {mode: budget}
+recovery: {tier: R1}

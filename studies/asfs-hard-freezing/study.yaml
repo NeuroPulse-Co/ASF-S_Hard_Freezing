@@ -1,0 +1,70 @@
+# Study record. Field reference: NeuroPulse-Co/.github/standards/RECORDS.md
+# Write in full sentences and spell out abbreviations (see STYLE.md).
+id: asfs-hard-freezing
+title: "Does PGI-guided hard freezing preserve accuracy across a task sequence with head-only recovery?"
+workstream: W3
+status: planned            # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
+owner: [Ravindu Wanigasooriya]
+started: 2026-12-14
+summary: >-
+  One network learns a sequence of image-classification tasks. After each task we keep the units the
+  Principal Gradient Importance (PGI) score of Artificial Structure Function Search (ASF-S) ranks highest,
+  freeze them, and give the rest to the next task. We test whether this keeps accuracy when only each task's
+  output layer is retrained, compared with keeping the units with the largest weights.
+question: >-
+  In task-incremental learning with structured hard freezing, does selecting each task's units by Principal
+  Gradient Importance (PGI) give higher final accuracy than selecting them by weight magnitude (L1 norm) at the
+  same per-task capacity, and does recovery by retraining only each task's output layer keep accuracy close to
+  retraining the selected units as the sequence grows?
+hypothesis: >-
+  We expect PGI not to beat L1. On single tasks, the corrected PGI ranks units close to weight magnitude and
+  loses to L1, Taylor and batch-normalisation scale selection (studies cifar10-repro and mnist-lenet-sanity in
+  the ASF-S repository; AFC-Prune S1). We also expect head-only recovery to fall further behind retraining at
+  later tasks, because later tasks have fewer free units and rely more on frozen units chosen for other tasks.
+  If preserving the output layer's functional connectivity matters for reuse, PGI's advantage should show up
+  exactly there, as a smaller loss at later task positions.
+# DRAFT, written from the W3 plan on 2026-12-14. The owner confirms or edits it before the first GPU run; it
+# counts as pre-registered only from that point. Delete this comment when confirmed.
+success_criterion: >-
+  On Split-CIFAR-100 (10 tasks of 10 classes) with Conv6Net, at equal per-task capacity (budget rule, one tenth
+  of every unit layer per task) and strict head-only recovery, over 5 seeds compared pairwise on the same seeds:
+  (1) PGI is "not worse than L1" if the 95% confidence interval of the paired difference in final average test
+  accuracy (PGI minus L1) lies entirely above −1 point, and "better" if it lies entirely above 0.
+  (2) Head-only recovery "survives the sequence" if the gap between head-only recovery and retraining the new
+  units, averaged over tasks, is at most 2 points, and the per-task gap does not grow with task position (the 95%
+  confidence interval of its slope against task index includes 0 or lies below it). Backward transfer must be
+  exactly 0 in every run; that is a check of the code, not a result.
+criterion: pre_registered  # pre_registered if written before results exist, otherwise post_hoc
+code:                      # paths (relative to the repo root) of the code this study uses
+  - hardfreeze
+  - scripts/run_sequence.py
+  - scripts/aggregate.py
+  - configs
+  - tests
+links:
+  - docs/design.md
+# Filled when the study closes:
+# closed: YYYY-MM-DD
+# verdict: >-
+#   What we concluded, in two or three sentences.
+# key_results:
+#   - {label: "...", value: 0.0, unit: "accuracy points", split: val, n_seeds: 3, std: 0.0,
+#       compare: {label: "paper", value: 0.0}}
+# Diagrams, charts, tables and figures for the study page, in reading order (RECORDS.md, Evidence):
+# evidence:
+#   - type: diagram          # an Excalidraw drawing with its scene embedded (standards/DIAGRAMS.md)
+#     source: diagrams/method.excalidraw.svg
+#     title: "How the study works"
+#     caption: >-
+#       What to look at, and what it means.
+#   - type: chart            # one dot per CSV row (one row per seed), mean and spread per group
+#     source: runs/<run-id>/results.csv
+#     filter: {scope: paper}
+#     x: method
+#     y: d_acc
+#     y_label: "Change in accuracy (percentage points)"
+#     split: val
+#     reference: {label: "paper", value: 0.0}
+#     title: "..."
+#     caption: >-
+#       What to look at, and what it means.

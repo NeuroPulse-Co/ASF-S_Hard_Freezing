@@ -1,0 +1,9 @@
+# Split-CIFAR-10 2×5 with Conv6Net (fc1 is a shared, prunable unit layer; the per-task head is fc2).
+benchmark: split_cifar10
+n_tasks: 2
+classes_per_task: 5
+val_fraction: 0.1
+model: conv6net
+scorer: pgi_aligned
+alloc: {mode: budget}
+recovery: {tier: R1}

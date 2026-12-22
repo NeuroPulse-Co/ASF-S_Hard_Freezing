@@ -1,0 +1,10 @@
+# Split-MNIST 2×5 with LeNet-300-100, shortened to run on a laptop CPU in a few minutes (downloads MNIST once).
+# uv run tools/record.py run asfs-hard-freezing --tag smoke --seed 42 -- python scripts/run_sequence.py --config configs/smoke_mnist.yaml
+benchmark: split_mnist
+n_tasks: 2
+classes_per_task: 5
+val_fraction: 0.2
+model: lenet
+train: {max_epochs: 3, patience: 3}
+pgi: {S_min: 5}
+recovery: {tier: R1, max_epochs: 3, patience: 3}

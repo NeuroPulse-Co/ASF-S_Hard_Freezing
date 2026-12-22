@@ -1,0 +1,10 @@
+# Hard-freezing continual-learning harness (hardfreeze/). Python 3.10+.
+# On the GPU server install the CUDA build of torch first (https://pytorch.org/get-started/locally/),
+# then `pip install -r requirements.txt`. The versions below are the ones the code was written against.
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+scipy>=1.10
+pyyaml>=6.0
+matplotlib>=3.7
+pytest>=7.4
