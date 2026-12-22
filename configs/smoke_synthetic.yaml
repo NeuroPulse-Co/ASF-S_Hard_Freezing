@@ -1,0 +1,13 @@
+﻿# CPU smoke run on synthetic images (no download): 2 tasks × 5 classes, LeNet on 1×8×8 inputs.
+# python scripts/run_sequence.py --config configs/smoke_synthetic.yaml
+benchmark: synthetic
+synthetic: {n_train: 200, n_test: 100, image_shape: [1, 8, 8], noise: 3.0, seed: 0}
+n_tasks: 2
+classes_per_task: 5
+val_fraction: 0.25
+model: lenet
+device: cpu
+train: {max_epochs: 8, patience: 4, batch_size: 64}
+pgi: {S_min: 3}
+recovery: {tier: R1, max_epochs: 8, patience: 4}
+calib_samples: 500

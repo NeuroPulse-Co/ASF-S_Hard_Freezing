@@ -1,0 +1,11 @@
+# SUPPLEMENTARY: Split-CIFAR-10 5×2. PGI is undefined for 2-class heads (every PG1 equals [1, −1]/√2, so the
+# correct − incorrect contrast is zero; the run raises PGIUndefined). Use it with non-PGI scorers only:
+#   --set scorer=l1 | taylor | random
+benchmark: split_cifar10
+n_tasks: 5
+classes_per_task: 2
+val_fraction: 0.1
+model: conv6net
+scorer: l1
+alloc: {mode: budget}
+recovery: {tier: R1}

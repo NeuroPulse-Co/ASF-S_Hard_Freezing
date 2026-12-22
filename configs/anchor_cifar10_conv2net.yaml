@@ -1,0 +1,14 @@
+# Regression anchor (b), M0: one task = all of CIFAR-10, Conv2Net, the paper's Table 5 operating point
+# (19 conv1 and 16 conv2 filters kept, 75.8% of parameters removed). Compare the accuracy change against
+# ASF-S studies/cifar10-repro step 8 (corrected PGI: fc_frozen ≈ R1, full ≈ R3; −5.00 with full fine-tuning,
+# FC-only modes about −10 to −12). cifar10-repro used the paper protocol (test set as validation); this run
+# holds out 10% of the training set, so compare changes relative to each run's own dense accuracy.
+# Run twice: --set recovery.tier=R1 and --set recovery.tier=R3.
+benchmark: split_cifar10
+n_tasks: 1
+classes_per_task: 10
+val_fraction: 0.1
+model: conv2net
+scorer: pgi_aligned
+alloc: {mode: counts, counts: {conv1: 19, conv2: 16}}
+recovery: {tier: R1, max_epochs: 200}

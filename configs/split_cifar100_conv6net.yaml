@@ -1,0 +1,11 @@
+# Split-CIFAR-100 10×10 with Conv6Net: the main benchmark. Each task has 500 training images per class, so
+# the validation split is 20% (100 per class) to leave enough misclassified samples for the PG1 contrast.
+# At ρ = 1/10, conv1 keeps 3 of its 32 filters per task: unit granularity is the binding limit here.
+benchmark: split_cifar100
+n_tasks: 10
+classes_per_task: 10
+val_fraction: 0.2
+model: conv6net
+scorer: pgi_aligned
+alloc: {mode: budget}
+recovery: {tier: R1}

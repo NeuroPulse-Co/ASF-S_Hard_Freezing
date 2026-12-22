@@ -8,10 +8,12 @@ Part of **NeuroPulse**, a final-year research project on structure-function-awar
 
 ## Where this stands
 
-There are no studies yet. In the project plan, the first ones are:
+The harness is built and tested (`hardfreeze/`, 31 tests on CPU); its design is in [docs/design.md](docs/design.md). No GPU runs yet. The studies, in order:
 
-1. **A continual-learning harness with PackNet reproduced** on Split-MNIST and Split-CIFAR-10 (5 tasks of 2 classes). Every later comparison depends on this baseline being right.
-2. **Hard freezing with a pluggable scorer**: PGI, L1, Taylor and random, at equal capacity per task, over 5 seeds.
+1. **Hard freezing with a pluggable scorer** ([`asfs-hard-freezing`](studies/asfs-hard-freezing/)): PGI, L1, Taylor and random, at equal capacity per task, with head-only recovery against retraining, over 5 seeds. It starts with two single-task regression anchors that must reproduce our W1 results.
+2. **PackNet in the same harness**, as the fixed-ratio, weight-level baseline.
+
+**Benchmarks.** We use at least 5 classes per task: Split-MNIST 2×5, Split-CIFAR-10 2×5 and Split-CIFAR-100 10×10 (the main one, on Conv6Net). The common 5-tasks-of-2-classes splits are only a supplementary condition, without PGI. With a 2-unit task head, PGI is undefined: every first principal gradient is [1, −1]/√2, so the correct-minus-incorrect contrast is exactly zero (see docs/design.md).
 
 Our pruning results so far shape what we expect. In single-task pruning, corrected PGI beats random choice but loses to simple scores (see AFC-Prune S1). So the main question here is whether functional connectivity helps *continual* learning in ways that single-task pruning does not show. We will report the answer either way.
 
@@ -27,13 +29,27 @@ Backward transfer measures forgetting. We report it too, but it is zero by const
 
 | Study | Question | Status | Owner |
 |---|---|---|---|
-| — | none yet; propose one with the *Study proposal* issue form | | |
+| [`asfs-hard-freezing`](studies/asfs-hard-freezing/) | Does PGI-guided hard freezing preserve accuracy across a task sequence with head-only recovery, compared with keeping the largest-weight units? | planned (success criterion drafted, to be confirmed before the first run) | Ravindu Wanigasooriya |
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `hardfreeze/` | The harness: maskable models, ownership and freezing, the ASF-S maths (`asfs/`), scorers (`scores/`), allocation, recovery tiers, the per-task loop |
+| `configs/` | Run configurations: smoke runs, regression anchors, primary and supplementary benchmarks |
+| `scripts/` | `run_sequence.py` (one task sequence) and `aggregate.py` (seeds → mean, 95% confidence interval, paired differences) |
+| `tests/` | Invariant tests: frozen units unchanged, backward transfer 0, compact task models equal the full network, PGI equal to our W1 code |
+| `docs/design.md` | How the harness works and why |
 
 ## How to run
 
 ```bash
-uv run tools/record.py new <study-id> --workstream W3 --owner "Your Name"   # start a study
-uv run tools/record.py run <study-id> --tag <tag> --seed 42 -- <command>      # a recorded run
+pip install -r requirements.txt                                                 # CUDA torch first on the GPU server
+python -m pytest tests -q                                                       # CPU, under a minute
+python scripts/run_sequence.py --config configs/smoke_synthetic.yaml --out outputs/smoke
+uv run tools/record.py run asfs-hard-freezing --tag <tag> --seed 42 -- \
+    python scripts/run_sequence.py --config configs/split_cifar100_conv6net.yaml --set scorer=l1
+uv run tools/record.py new <study-id> --workstream W3 --owner "Your Name"      # start another study
 ```
 
 ## How we keep records

@@ -1,0 +1,14 @@
+# Regression anchor (a), M0: one task = all of MNIST, LeNet-300-100, only fc1 pruned to 70% (90 of 300
+# neurons kept), strict head-only recovery. Compare with ASF-S studies/mnist-lenet-sanity (70%, output layer
+# only): asf_fc3 97.40, L1 97.86, L2 97.82 on their evaluation half. That study used the paper's checkpoint and
+# test-half PG1 samples, so expect agreement within about 0.7 points, not exactly. Run with
+# --set scorer=pgi_aligned | l1 | l2 | random.
+benchmark: split_mnist
+n_tasks: 1
+classes_per_task: 10
+val_fraction: 0.2
+model: lenet
+scorer: pgi_aligned
+pgi: {S_min: 5}
+alloc: {mode: counts, counts: {fc1: 90}}     # fc2 keeps all of its free units
+recovery: {tier: R1}

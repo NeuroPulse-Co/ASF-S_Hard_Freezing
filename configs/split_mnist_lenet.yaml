@@ -1,0 +1,12 @@
+# Split-MNIST 2×5 (digits 0–4, 5–9) with LeNet-300-100. Training hyperparameters: paper Table 3 (config.py).
+# A well-trained LeNet leaves few misclassified validation digits, so the validation split is 20% and a class
+# needs only 5 correct and 5 incorrect samples to enter the PG1 contrast (counts are logged per task).
+benchmark: split_mnist
+n_tasks: 2
+classes_per_task: 5
+val_fraction: 0.2
+model: lenet
+scorer: pgi_aligned
+pgi: {S_min: 5}
+alloc: {mode: budget}          # ρ = 1/2 of every unit layer per task
+recovery: {tier: R1}
