@@ -13,6 +13,7 @@ Writes aggregate.csv next to the first directory.
 import argparse
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -29,6 +30,9 @@ def ci95(x):
 
 
 def main():
+    # The table header prints "Δ", which a Windows console's default encoding (cp1252) cannot encode.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dirs", nargs="+")
     ap.add_argument("--by", nargs="+", default=["scorer", "tier"])
