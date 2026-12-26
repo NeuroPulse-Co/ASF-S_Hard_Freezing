@@ -1,0 +1,84 @@
+{
+  "benchmark": "split_mnist",
+  "n_tasks": 2,
+  "classes_per_task": 5,
+  "class_order_seed": null,
+  "only_tasks": null,
+  "val_fraction": 0.2,
+  "augment": true,
+  "model": "lenet",
+  "seed": 43,
+  "device": "auto",
+  "data_root": null,
+  "reinit": true,
+  "train": {
+    "plateau_factor": 0.1,
+    "max_batches": null,
+    "lr": 0.0012,
+    "weight_decay": 0.0001,
+    "batch_size": 60,
+    "max_epochs": 50,
+    "patience": 15,
+    "plateau_patience": 10
+  },
+  "scorer": "l1",
+  "scorer_extra": {
+    "taylor_batches": 20
+  },
+  "calib_samples": 2560,
+  "pgi": {
+    "S_max": 50,
+    "S_min": 5,
+    "sigma": "median",
+    "alpha": 0.5,
+    "eps": 1e-06,
+    "k": 4,
+    "min_classes": 3
+  },
+  "alloc": {
+    "mode": "budget",
+    "rho": 0.3,
+    "layers": null,
+    "counts": null,
+    "grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "tol": 0.25,
+    "lambdas": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "probe_batches": 20
+  },
+  "recovery": {
+    "tier": "R1",
+    "lr": 0.0001,
+    "max_epochs": 100,
+    "patience": 10,
+    "bn_batches": 50,
+    "ridge_batches": 40,
+    "lambdas": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "max_batches": null
+  },
+  "eval_batch": 1000,
+  "test": true,
+  "checkpoint": true,
+  "synthetic": {}
+}

@@ -1,0 +1,5 @@
+after_task,layer,units,used_units,free,used_params,total_params
+1,fc1,300,90,210,70650,235500
+1,fc2,100,30,70,2730,30100
+2,fc1,300,180,120,141300,235500
+2,fc2,100,60,40,8160,30100

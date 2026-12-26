@@ -1,7 +1,7 @@
 """
 Reference implementation for the golden test: the aligned PGI of the W1 reproduction, copied verbatim from
 ASF-S@3f08f77:studies/cifar10-repro/asfs/pgi.py (functions minmax, scores, output_weight, bn_scale,
-effective_output_vectors, pgi_aligned). Do not edit: hardfreeze/scores/pgi.py must agree with it on dense
+effective_output_vectors, pgi_aligned). Do not edit: the pgi_aligned_w1 scorer must agree with it on dense
 Conv2Net with a single head.
 """
 

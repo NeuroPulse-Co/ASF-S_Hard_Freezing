@@ -1,0 +1,72 @@
+{
+  "n_tasks": 2,
+  "scorer": "l1",
+  "alloc": "budget",
+  "tier": "R1",
+  "seed": 43,
+  "model": "lenet",
+  "benchmark": "split_mnist",
+  "device": "cpu",
+  "acc_val": 98.84713590145111,
+  "bwt_val": 0.0,
+  "max_bwt_logit_drift": 0.0,
+  "per_task": [
+    {
+      "task": 1,
+      "dense": 99.41166639328003,
+      "selected": 99.1992175579071,
+      "recovered": 99.41166639328003,
+      "kept": {
+        "fc1": 90,
+        "fc2": 30
+      },
+      "train_epochs": 50,
+      "recovery_epochs": 25,
+      "o_retrain_samples": 0.5,
+      "score_seconds": 0.25,
+      "select_seconds": 0.0
+    },
+    {
+      "task": 2,
+      "dense": 98.26560020446777,
+      "selected": 97.63645529747009,
+      "recovered": 98.28260540962219,
+      "kept": {
+        "fc1": 90,
+        "fc2": 30
+      },
+      "train_epochs": 25,
+      "recovery_epochs": 23,
+      "o_retrain_samples": 0.92,
+      "score_seconds": 0.006,
+      "select_seconds": 0.0
+    }
+  ],
+  "capacity_units": {
+    "fc1": 0.6,
+    "fc2": 0.6
+  },
+  "capacity_params": 0.5627259036144578,
+  "acc_test": 98.8652229309082,
+  "acc_test_per_task": [
+    99.39677119255066,
+    98.33367466926575
+  ],
+  "task_views": [
+    {
+      "task": 1,
+      "params_backbone": 73380,
+      "params_head": 155,
+      "flops": 146820
+    },
+    {
+      "task": 2,
+      "params_backbone": 152160,
+      "params_head": 305,
+      "flops": 304440
+    }
+  ],
+  "dense_flops": 531400,
+  "dense_params_backbone": 265600,
+  "minutes": 7.98
+}

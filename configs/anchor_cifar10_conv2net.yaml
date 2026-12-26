@@ -4,11 +4,12 @@
 # FC-only modes about −10 to −12). cifar10-repro used the paper protocol (test set as validation); this run
 # holds out 10% of the training set, so compare changes relative to each run's own dense accuracy.
 # Run twice: --set recovery.tier=R1 and --set recovery.tier=R3.
+# The scorer is pgi_aligned_w1, the formula cifar10-repro used (γ/σ), so that the numbers are comparable.
 benchmark: split_cifar10
 n_tasks: 1
 classes_per_task: 10
 val_fraction: 0.1
 model: conv2net
-scorer: pgi_aligned
+scorer: pgi_aligned_w1
 alloc: {mode: counts, counts: {conv1: 19, conv2: 16}}
 recovery: {tier: R1, max_epochs: 200}

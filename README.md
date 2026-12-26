@@ -8,7 +8,7 @@ Part of **NeuroPulse**, a final-year research project on structure-function-awar
 
 ## Where this stands
 
-The harness is built and tested (`hardfreeze/`, 31 tests on CPU); its design is in [docs/design.md](docs/design.md). No GPU runs yet. The studies, in order:
+The harness is built and tested (`hardfreeze/`, 45 tests on CPU); its design is in [docs/design.md](docs/design.md). No GPU runs yet. The studies, in order:
 
 1. **Hard freezing with a pluggable scorer** ([`asfs-hard-freezing`](studies/asfs-hard-freezing/)): PGI, L1, Taylor and random, at equal capacity per task, with head-only recovery against retraining, over 5 seeds. It starts with two single-task regression anchors that must reproduce our W1 results.
 2. **PackNet in the same harness**, as the fixed-ratio, weight-level baseline.
@@ -38,7 +38,7 @@ Backward transfer measures forgetting. We report it too, but it is zero by const
 | `hardfreeze/` | The harness: maskable models, ownership and freezing, the ASF-S maths (`asfs/`), scorers (`scores/`), allocation, recovery tiers, the per-task loop |
 | `configs/` | Run configurations: smoke runs, regression anchors, primary and supplementary benchmarks |
 | `scripts/` | `run_sequence.py` (one task sequence) and `aggregate.py` (seeds → mean, 95% confidence interval, paired differences) |
-| `tests/` | Invariant tests: frozen units unchanged, backward transfer 0, compact task models equal the full network, PGI equal to our W1 code |
+| `tests/` | Invariant tests: frozen units unchanged, backward transfer 0, compact task models equal the full network, PGI unaffected by filter rescaling, its old formula equal to our W1 code |
 | `docs/design.md` | How the harness works and why |
 
 ## How to run

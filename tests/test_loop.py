@@ -34,6 +34,9 @@ def _cfg(model="lenet", **over):
     ("conv2net", "pgi_aligned", "R2"),
     ("conv2net", "pgi_cos", "R3"),
     ("conv2net", "random", "R0"),
+    ("lenet", "pgi_literal", "R1"),
+    ("conv2net", "pgi_randdir", "R1"),
+    ("conv2net", "pgi_aligned_w1", "R0"),
 ])
 def test_sequence_invariants(tmp_path, model, scorer, tier):
     cfg = _cfg(model, scorer=scorer, recovery__tier=tier)

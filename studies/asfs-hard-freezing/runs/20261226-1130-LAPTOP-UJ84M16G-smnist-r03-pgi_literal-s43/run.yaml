@@ -1,0 +1,22 @@
+id: 20261226-1130-LAPTOP-UJ84M16G-smnist-r03-pgi_literal-s43
+study: asfs-hard-freezing
+author: Ravindu Wanigasooriya
+host: LAPTOP-UJ84M16G
+started: '2026-12-26T11:30:05+05:30'
+finished: '2026-12-26T11:39:06+05:30'
+exit_code: 0
+commit: 6e35d49
+branch: pipeline
+dirty: true
+command: ../ASF-S/.venv/Scripts/python.exe scripts/run_sequence.py --config configs/split_mnist_lenet.yaml
+  --set scorer=pgi_literal --set alloc.rho=0.3
+cwd: F:\UOM\Final Year Project\Repo\ASF-S_Hard_Freezing
+seed: 43
+backfilled: false
+outputs_dir: F:\UOM\Final Year Project\Repo\ASF-S_Hard_Freezing\outputs\ASF-S_Hard_Freezing\asfs-hard-freezing\20261226-1130-LAPTOP-UJ84M16G-smnist-r03-pgi_literal-s43
+gpu: NVIDIA GeForce MX330
+python: 3.12.6
+torch: 2.14.0
+notes: Exploratory Split-MNIST 2x5, LeNet-300-100, CPU only (1 thread), alloc.rho=0.3, recovery tier R1.
+  Not the pre-registered benchmark. Run by Claude Code; compares with the runs of 2026-12-22.
+duration_min: 9.02
