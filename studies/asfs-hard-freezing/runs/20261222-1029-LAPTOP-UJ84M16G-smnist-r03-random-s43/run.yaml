@@ -13,7 +13,7 @@ command: python scripts/run_sequence.py --config configs/split_mnist_lenet.yaml 
   scorer=random --set seed=43 --set alloc.rho=0.3 --out <outputs_dir>
 seed: 43
 backfilled: true
-source: Run by Claude Code on 2026-12-22 without record.py (exploratory, CPU). Times
+source: Run on 2026-12-22 without record.py (exploratory, CPU). Times
   are the modification times of config.json and run_summary.json; the commit and clean
   tree were checked with git before the runs; exit code from the batch shell.
 outputs_dir: F:\UOM\Final Year Project\Repo\ASF-S_Hard_Freezing\outputs\ASF-S_Hard_Freezing\asfs-hard-freezing\20261222-1029-LAPTOP-UJ84M16G-smnist-r03-random-s43

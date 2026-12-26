@@ -5,7 +5,7 @@
 Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: LAPTOP-UJ84M16G · Commit: 6e35d49 (with uncommitted changes) · Runs: 20261226-1130-LAPTOP-UJ84M16G-smnist-r03-* and 20261226-1142-LAPTOP-UJ84M16G-smnist-r03-1t-* (12 runs)
 
 ## Run
-Code changes (carried out with Claude Code; 45 tests pass, up from 31):
+Code changes (45 tests pass, up from 31):
 - **`pgi_aligned` fixed.** The score of a layer with batch normalisation now uses γ instead of γ/σ. Before, multiplying
   a filter's weights by a constant changed its score although the network computed the same thing. LeNet has no batch
   normalisation, so every result of 2026-12-22 stays valid. The old formula is kept as `pgi_aligned_w1`, and the

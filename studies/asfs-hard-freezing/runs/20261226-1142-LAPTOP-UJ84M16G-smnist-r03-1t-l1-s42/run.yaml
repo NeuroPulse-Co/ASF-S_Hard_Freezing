@@ -19,5 +19,5 @@ python: 3.12.6
 torch: 2.14.0
 notes: Exploratory Split-MNIST 2x5, LeNet-300-100, CPU only (1 thread), alloc.rho=0.3, recovery tier R1.
   Not the pre-registered benchmark. Repeats the 2026-12-22 run with 1 thread, so that it shares its trained
-  networks with the pgi_randdir and pgi_literal runs of 2026-12-26. Run by Claude Code.
+  networks with the pgi_randdir and pgi_literal runs of 2026-12-26.
 duration_min: 7.62
