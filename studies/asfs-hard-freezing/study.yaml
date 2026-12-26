@@ -17,23 +17,27 @@ question: >-
   same per-task capacity, and does recovery by retraining only each task's output layer keep accuracy close to
   retraining the selected units as the sequence grows?
 hypothesis: >-
-  We expect PGI not to beat L1. On single tasks, the corrected PGI ranks units close to weight magnitude and
-  loses to L1, Taylor and batch-normalisation scale selection (studies cifar10-repro and mnist-lenet-sanity in
-  the ASF-S repository; AFC-Prune S1). We also expect head-only recovery to fall further behind retraining at
+  We expect PGI not to beat L1. On single tasks the evidence is mixed. With only the output layer retrained, the
+  corrected PGI beat L1 by about 1.5 points on our CIFAR-10 network (study cifar10-repro), but was slightly
+  behind L1 on the paper authors' network. It did not beat L1 on MNIST (study mnist-lenet-sanity) or in
+  AFC-Prune S1. We also expect head-only recovery to fall further behind retraining at
   later tasks, because later tasks have fewer free units and rely more on frozen units chosen for other tasks.
   If preserving the output layer's functional connectivity matters for reuse, PGI's advantage should show up
   exactly there, as a smaller loss at later task positions.
-# DRAFT, written from the W3 plan on 2026-12-14. The owner confirms or edits it before the first GPU run; it
-# counts as pre-registered only from that point. Delete this comment when confirmed.
 success_criterion: >-
   On Split-CIFAR-100 (10 tasks of 10 classes) with Conv6Net, at equal per-task capacity (budget rule, one tenth
-  of every unit layer per task) and strict head-only recovery, over 5 seeds compared pairwise on the same seeds:
-  (1) PGI is "not worse than L1" if the 95% confidence interval of the paired difference in final average test
-  accuracy (PGI minus L1) lies entirely above −1 point, and "better" if it lies entirely above 0.
-  (2) Head-only recovery "survives the sequence" if the gap between head-only recovery and retraining the new
-  units, averaged over tasks, is at most 2 points, and the per-task gap does not grow with task position (the 95%
-  confidence interval of its slope against task index includes 0 or lies below it). Backward transfer must be
-  exactly 0 in every run; that is a check of the code, not a result.
+  of every unit layer per task), over seeds 42 to 46, compared pairwise on the same seeds. Accuracy means final
+  test accuracy, and intervals are 95% confidence intervals over seeds. Recovery is head-only (tier R1) unless
+  stated.
+  (1) PGI is "better than L1" if the interval of PGI minus L1 in average accuracy lies entirely above 0, and "at
+  most 1 point behind L1" if it lies entirely above −1. It is "more than 1 point behind" if the interval lies
+  entirely below −1. Anything else is inconclusive.
+  (2) With PGI selection, head-only recovery "survives the sequence" if its gap to retraining the new units (tier
+  R3), averaged over tasks, has an interval entirely below 2 points, and the slope of the per-task gap against
+  task index, fitted per seed, has an interval entirely below 0.2 points per task.
+  (3) The first principal gradient "contributes" if the interval of PGI minus PGI with random directions
+  (pgi_randdir) in average accuracy lies entirely above 0.
+  Backward transfer must be exactly 0 in every run; that is a check of the code, not a result.
 criterion: pre_registered  # pre_registered if written before results exist, otherwise post_hoc
 code:                      # paths (relative to the repo root) of the code this study uses
   - hardfreeze

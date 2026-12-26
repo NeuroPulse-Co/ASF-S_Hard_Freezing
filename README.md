@@ -29,7 +29,7 @@ Backward transfer measures forgetting. We report it too, but it is zero by const
 
 | Study | Question | Status | Owner |
 |---|---|---|---|
-| [`asfs-hard-freezing`](studies/asfs-hard-freezing/) | Does PGI-guided hard freezing preserve accuracy across a task sequence with head-only recovery, compared with keeping the largest-weight units? | planned (success criterion drafted, to be confirmed before the first run) | Ravindu Wanigasooriya |
+| [`asfs-hard-freezing`](studies/asfs-hard-freezing/) | Does PGI-guided hard freezing preserve accuracy across a task sequence with head-only recovery, compared with keeping the largest-weight units? | planned (success criterion confirmed, no GPU runs yet) | Ravindu Wanigasooriya |
 
 ## Layout
 
