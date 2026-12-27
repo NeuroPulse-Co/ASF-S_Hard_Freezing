@@ -20,6 +20,7 @@ Outputs (in out_dir): config.json, tasks.jsonl, acc_val.csv, acc_test.csv, capac
 
 import csv
 import json
+import os
 import random
 import time
 from pathlib import Path
@@ -36,9 +37,16 @@ from .train import evaluate, fit, predict
 from .view import extract, lift
 
 
-def seed_everything(seed):
+def seed_everything(seed, deterministic=False):
+    """deterministic: also use repeatable GPU kernels, so that runs with the same seed on the same GPU model train
+    the same network (a little slower). Operations without a repeatable version only give a warning."""
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
+    if deterministic:
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")     # read when the first CUDA matmul runs
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.deterministic = True
+        torch.use_deterministic_algorithms(True, warn_only=True)
 
 
 def pick_device(name):
@@ -67,7 +75,7 @@ class Run:
         self.log = log
         protocol.set_log_dir(self.out)
         self.device = pick_device(cfg["device"])
-        seed_everything(cfg["seed"])
+        seed_everything(cfg["seed"], cfg.get("deterministic", False))
         self.bench = data.load_benchmark(cfg)
         tasks = self.bench.tasks
         if cfg.get("only_tasks"):

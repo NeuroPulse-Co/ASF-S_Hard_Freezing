@@ -27,6 +27,20 @@ def _cfg(model="lenet", **over):
     return cfg
 
 
+def test_deterministic_option(tmp_path):
+    """deterministic=true switches repeatable kernels on, and two runs with one seed then agree exactly."""
+    old = (torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark,
+           torch.are_deterministic_algorithms_enabled(), torch.is_deterministic_algorithms_warn_only_enabled())
+    try:
+        a, b = (run_sequence(_cfg("conv2net", scorer="l1", deterministic=True), tmp_path / n, log=lambda *_: None)
+                for n in "ab")
+        assert torch.backends.cudnn.deterministic and torch.are_deterministic_algorithms_enabled()
+        assert a["acc_val"] == b["acc_val"] and a["per_task"][0]["dense"] == b["per_task"][0]["dense"]
+    finally:
+        torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark = old[:2]
+        torch.use_deterministic_algorithms(old[2], warn_only=old[3])
+
+
 @pytest.mark.parametrize("model,scorer,tier", [
     ("lenet", "pgi_aligned", "R1"),
     ("lenet", "l1", "R1_ridge"),

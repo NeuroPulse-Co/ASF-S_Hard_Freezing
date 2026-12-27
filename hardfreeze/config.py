@@ -27,6 +27,7 @@ DEFAULTS = {
     "augment": True,                   # CIFAR only
     "model": "lenet",                  # lenet | conv2net | conv6net
     "seed": 42,
+    "deterministic": False,            # repeatable GPU kernels: same seed + same GPU model = same network
     "device": "auto",
     "data_root": None,
     "reinit": True,                    # re-initialise released units at the start of each task

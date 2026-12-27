@@ -71,7 +71,7 @@ All of them need a task head with at least 3 classes, and raise `PGIUndefined` o
 
 ```bash
 pip install -r requirements.txt                       # on the GPU server: install the CUDA build of torch first
-python -m pytest tests -q                             # 45 tests, CPU, under a minute
+python -m pytest tests -q                             # 46 tests, CPU, under a minute
 python scripts/run_sequence.py --config configs/smoke_synthetic.yaml --out outputs/smoke   # seconds, no download
 # a recorded run (writes to $NP_OUTPUTS/<repo>/<study>/<run-id>/):
 uv run tools/record.py run asfs-hard-freezing --tag c100-pgi-r1 --seed 42 -- \
@@ -80,6 +80,10 @@ uv run tools/record.py run asfs-hard-freezing --tag c100-pgi-r1 --seed 42 -- \
 python scripts/run_sequence.py --config configs/split_cifar100_conv6net.yaml --set scorer=l1 --set recovery.tier=R3
 python scripts/aggregate.py outputs/... --by scorer tier --metric acc_test --paired-ref scorer=l1
 ```
+
+For GPU runs that will be compared by seed, add `--set deterministic=true`. A seed alone does not fix the result on a GPU, because the fastest kernels round differently from run to run. With this option, runs with the same seed on the same GPU model should train the same network, so that all scorers select from it. Check that `dense` in `run_summary.json` is equal across the scorers of a seed. The option is off by default.
+
+`notebooks/kaggle_conv2net_cifar10.ipynb` runs the CIFAR-10 regression anchor and a scorer comparison on Kaggle.
 
 The data root is `data_root` in the config, else `$HF_DATA`, else `./data`. Each run writes:
 
