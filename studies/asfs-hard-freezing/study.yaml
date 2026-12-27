@@ -3,7 +3,7 @@
 id: asfs-hard-freezing
 title: "Does PGI-guided hard freezing preserve accuracy across a task sequence with head-only recovery?"
 workstream: W3
-status: planned            # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
+status: running            # planned | running | closed-positive | closed-negative | closed-inconclusive | abandoned
 owner: [Ravindu Wanigasooriya]
 started: 2026-12-14
 summary: >-
