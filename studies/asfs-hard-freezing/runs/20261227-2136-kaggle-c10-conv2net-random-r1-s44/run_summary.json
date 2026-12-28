@@ -1,0 +1,50 @@
+{
+  "n_tasks": 1,
+  "scorer": "random",
+  "alloc": "counts",
+  "tier": "R1",
+  "seed": 44,
+  "model": "conv2net",
+  "benchmark": "split_cifar10",
+  "device": "cuda",
+  "acc_val": 58.12000036239624,
+  "bwt_val": 0.0,
+  "max_bwt_logit_drift": 0.0,
+  "per_task": [
+    {
+      "task": 1,
+      "dense": 75.09999871253967,
+      "selected": 10.040000081062317,
+      "recovered": 58.12000036239624,
+      "kept": {
+        "conv1": 19,
+        "conv2": 16
+      },
+      "train_epochs": 100,
+      "recovery_epochs": 43,
+      "o_retrain_samples": 0.43,
+      "score_seconds": 0.007,
+      "select_seconds": 0.0
+    }
+  ],
+  "capacity_units": {
+    "conv1": 0.59375,
+    "conv2": 0.25
+  },
+  "capacity_params": 0.1712622549019608,
+  "acc_test": 57.339996099472046,
+  "acc_test_per_task": [
+    57.339996099472046
+  ],
+  "task_views": [
+    {
+      "task": 1,
+      "params_backbone": 3354,
+      "params_head": 40970,
+      "flops": 6735872
+    }
+  ],
+  "dense_flops": 39845888,
+  "dense_params_backbone": 19584,
+  "minutes": 18.64
+}

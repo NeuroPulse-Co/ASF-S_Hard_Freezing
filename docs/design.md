@@ -110,4 +110,4 @@ The data root is `data_root` in the config, else `$HF_DATA`, else `./data`. Each
 
 - **Task-specific BN (`bn: task_specific`).** This ablation, needed for a like-for-like PackNet comparison, is planned but not implemented.
 - **PackNet baseline (milestone M3).** Weight-level magnitude pruning with prune-and-retrain, and the optional Avalanche cross-check in a separate environment.
-- **Regression anchors.** The configs exist (`configs/anchor_*.yaml`), but the runs have not been done. They need the GPU server for CIFAR-10.
+- **MNIST regression anchor.** The config exists (`configs/anchor_mnist_lenet_fc1.yaml`), but the run has not been done. The CIFAR-10 anchor ran on 2026-12-27: R3 agreed with cifar10-repro, and R1 fell 0.64 points outside its accepted range, with no bug found (see the study log).

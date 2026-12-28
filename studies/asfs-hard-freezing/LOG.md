@@ -1,6 +1,71 @@
 <!-- Lab log for study `asfs-hard-freezing`. Newest entry first.
      Add an entry with `record.py log asfs-hard-freezing`; the format is in standards/RECORDS.md. -->
 
+# 2026-12-28 — On single-task CIFAR-10, every scoring rule beats random choice, but PGI's lead over L1 is not certain
+Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: kaggle (2 × Tesla T4) · Commit: 32b7398 (pipeline check) and 17f65ba (comparison), same harness code · Runs: 20261227-*-kaggle-c10-conv2net-* (14 runs)
+
+## Run
+These are the first GPU runs of the harness. They use one task (all ten CIFAR-10 classes) and Conv2Net, and keep 19 of 32
+filters in `conv1` and 16 of 64 in `conv2`, the setting of the paper's Table 5. They are exploratory: the success
+criterion in `study.yaml` is about Split-CIFAR-100. The runs were started with `notebooks/kaggle_conv2net_cifar10.ipynb`,
+with `deterministic=true`. For each seed, all scorers selected from a network with the same validation accuracy.
+
+| What | Command or run id | Result |
+|---|---|---|
+| Pipeline check: `pgi_aligned_w1` (old formula), seed 42, tiers R1 and R3 | `python scripts/run_sequence.py --config configs/anchor_cifar10_conv2net.yaml --set scorer=pgi_aligned_w1 --set recovery.tier=<R1, R3> --set deterministic=true` | 2 runs, exit code 0; R1 missed its accepted range |
+| Comparison: 4 scorers × seeds 42, 43, 44, tier R1 | the same, with `scorer=<l1, pgi_aligned, pgi_randdir, random>` | 12 runs, exit code 0, 19 to 22 minutes each |
+| Paired summaries | `python scripts/aggregate.py <runs> --by scorer --metric acc_test --paired-ref scorer=<l1, pgi_aligned, random>` | [against L1](results/20261227-c10-conv2net-acc-test-vs-l1.csv), [against PGI](results/20261227-c10-conv2net-acc-test-vs-pgi.csv), [against random](results/20261227-c10-conv2net-acc-test-vs-random.csv) |
+
+**Pipeline check.** Change in accuracy from the unpruned network, in points. This study measures it on the validation
+split; cifar10-repro measured it on the test set, which was also its validation set.
+
+| Recovery | This run | cifar10-repro | Accepted range, set before the run |
+|---|---|---|---|
+| Everything retrained (R3) | −4.64 | −5.00 (`full`, mean of 3 seeds) | −8 to −2: passed |
+| Output layer only, batch normalisation frozen (R1) | −14.64 | −11.13 (`fc_frozen`, 1 run) | −14 to −7: **missed by 0.64** |
+
+The notebook stopped there, as intended. We looked for a bug before continuing:
+- The old code (cifar10-repro) and this harness were given the same trained network, the paper authors' Conv2Net
+  checkpoint. Given the same directions, they kept the same filters. Validation accuracy was equal after pruning and
+  after 30 retraining steps, for R1 and for R3.
+- On that network, the old code with frozen batch normalisation lost 14.2 points (one seed, shortened schedule, test
+  set). So a drop of this size also occurs with the old code.
+
+We found no bug, so we ran the comparison with the stop switched off. The accepted range was not changed. These checks
+ran on a laptop, and their scripts are not in the repository.
+
+**Comparison.** Mean ± standard deviation over 3 seeds, and paired differences with 95% confidence intervals:
+
+| Scorer | Test accuracy | Seeds 42 / 43 / 44 | Difference from L1 | Difference from random | Change on validation |
+|---|---|---|---|---|---|
+| PGI (`pgi_aligned`) | 63.90 ± 2.20 | 64.77 / 65.53 / 61.39 | +2.07 [−2.69, +6.84] | +5.35 [+2.16, +8.54] | −11.39 ± 1.76 |
+| PGI with random directions (`pgi_randdir`) | 62.23 ± 2.64 | 61.13 / 65.24 / 60.31 | +0.40 [−4.21, +5.01] | +3.68 [+0.65, +6.71] | −12.70 ± 2.48 |
+| L1 magnitude (`l1`) | 61.82 ± 0.85 | 61.20 / 62.79 / 61.48 | reference | +3.28 [+1.35, +5.20] | −13.23 ± 0.67 |
+| Random (`random`) | 58.55 ± 1.45 | 58.15 / 60.15 / 57.34 | −3.28 [−5.20, −1.35] | reference | −16.38 ± 0.86 |
+
+## Findings
+- **Choosing filters by any of the three scores beats random choice**, by 3.3 to 5.4 points of test accuracy. All three
+  confidence intervals exclude 0.
+- **PGI had the highest mean, but these runs cannot show that it beats L1.** It was 3.57 and 2.74 points ahead for
+  seeds 42 and 43, and 0.09 behind for seed 44. The interval includes 0.
+- **Whether PG1 matters is also open.** Real directions were ahead of random ones for all three seeds, by 3.64, 0.29
+  and 1.08 points (mean +1.67, interval −2.68 to +6.02).
+- **The result depends strongly on the trained network.** For PGI, final test accuracy ranged from 61.39% to 65.53%
+  over three networks. The cifar10-repro result that PGI beats L1 by 1.5 points came from one network, with
+  only the fine-tuning seed varied, so its small spread understates the uncertainty.
+- **The corrected formula did better than the old one on the one network where both ran** (seed 42, R1): 64.77%
+  against 61.16% on test. One seed is not enough to call this an improvement.
+- Limits: 3 seeds, one task, one pruning level, head-only recovery only. Four comparisons were made against each
+  reference without correcting for multiple comparisons.
+
+## Next
+- [ ] Run Conv6Net on Split-CIFAR-10 (2 tasks of 5 classes, `alloc.rho=0.3`) as a pilot, including `pgi_randdir`.
+- [ ] Use the pilot to check whether 5 seeds are enough for Split-CIFAR-100. Here the PGI − L1 difference had a standard
+      deviation of 1.92 points between seeds. With 5 seeds that gives an interval of about ±2.4 points, too wide for the
+      1-point limit in the success criterion. Averaging over 10 tasks may reduce it. Any change to the number of seeds
+      must be made in `study.yaml` before the first Split-CIFAR-100 run.
+- [ ] Optional: more seeds of this comparison. About 10 would be needed for an interval of ±1.4 points.
+
 # 2026-12-26 — PG1 adds nothing measurable after recovery on Split-MNIST, and the PGI score no longer depends on filter scale
 Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: LAPTOP-UJ84M16G · Commit: 6e35d49 (with uncommitted changes) · Runs: 20261226-1130-LAPTOP-UJ84M16G-smnist-r03-* and 20261226-1142-LAPTOP-UJ84M16G-smnist-r03-1t-* (12 runs)
 
@@ -70,7 +135,7 @@ exactly the accuracy recorded in the runs.
       output space, so PG1 has a fairer chance to matter there.
 - [ ] Consider an "output-weight size" scorer as a baseline: it is PGI without PG1.
 - [ ] Use one thread setting for all runs that are compared by seed.
-- [ ] Commit the code before the next recorded runs, so that `run.yaml` points to a clean commit.
+- [x] Commit the code before the next recorded runs, so that `run.yaml` points to a clean commit (done 2026-12-27).
 
 # 2026-12-22 — On Split-MNIST, PGI ties L1 magnitude, and PGI with the magnitude removed is no better than random
 Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: LAPTOP-UJ84M16G · Commit: ed72055 · Runs: 20261222-1022-LAPTOP-UJ84M16G-smnist-r03-* to 20261222-1038-LAPTOP-UJ84M16G-smnist-r03-* (12 runs)
@@ -122,6 +187,7 @@ difference from L1 on the same seeds with its 95% confidence interval:
       where the magnitude-free signal would have to show its value, if it has any.
 - [ ] Bring these results and the ASF-S reproduction findings to the supervisors, together with the reframed
       contributions in the ASF-S repository's `plan.md`.
-- [ ] Confirm the draft success criterion in `study.yaml` before the first GPU run, and set the status to running.
+- [x] Confirm the draft success criterion in `study.yaml` before the first GPU run, and set the status to running
+      (done 2026-12-27).
 - [x] Fix the encoding crash in `scripts/aggregate.py` (done 2026-12-24: it now switches its console output to
       UTF-8, so `PYTHONIOENCODING` is no longer needed).

@@ -1,0 +1,3 @@
+after_task,layer,units,used_units,free,used_params,total_params
+1,conv1,32,19,13,570,960
+1,conv2,64,16,48,2784,18624

@@ -8,7 +8,7 @@ Part of **NeuroPulse**, a final-year research project on structure-function-awar
 
 ## Where this stands
 
-The harness is built and tested (`hardfreeze/`, 46 tests on CPU); its design is in [docs/design.md](docs/design.md). No GPU runs yet. The studies, in order:
+The harness is built and tested (`hardfreeze/`, 46 tests on CPU); its design is in [docs/design.md](docs/design.md). The first GPU runs (single-task CIFAR-10 with Conv2Net) are done; the main benchmark, Split-CIFAR-100, has not been run. The studies, in order:
 
 1. **Hard freezing with a pluggable scorer** ([`asfs-hard-freezing`](studies/asfs-hard-freezing/)): PGI, L1, Taylor and random, at equal capacity per task, with head-only recovery against retraining, over 5 seeds. It starts with two single-task regression anchors that must reproduce our W1 results.
 2. **PackNet in the same harness**, as the fixed-ratio, weight-level baseline.
@@ -29,7 +29,7 @@ Backward transfer measures forgetting. We report it too, but it is zero by const
 
 | Study | Question | Status | Owner |
 |---|---|---|---|
-| [`asfs-hard-freezing`](studies/asfs-hard-freezing/) | Does PGI-guided hard freezing preserve accuracy across a task sequence with head-only recovery, compared with keeping the largest-weight units? | planned (success criterion confirmed, no GPU runs yet) | Ravindu Wanigasooriya |
+| [`asfs-hard-freezing`](studies/asfs-hard-freezing/) | Does PGI-guided hard freezing preserve accuracy across a task sequence with head-only recovery, compared with keeping the largest-weight units? | running (success criterion confirmed; Split-CIFAR-100 not run yet) | Ravindu Wanigasooriya |
 
 ## Layout
 

@@ -1,0 +1,20 @@
+id: 20261227-2037-kaggle-c10-conv2net-pgi_aligned-r1-s43
+study: asfs-hard-freezing
+author: Ravindu Wanigasooriya
+host: kaggle
+started: '2026-12-27T20:37:45+00:00'
+finished: '2026-12-27T20:57:24+00:00'
+exit_code: 0
+commit: 17f65ba
+branch: pipeline
+dirty: false
+command: /usr/bin/python3 scripts/run_sequence.py --config configs/anchor_cifar10_conv2net.yaml --set
+  scorer=pgi_aligned --set recovery.tier=R1 --set deterministic=true
+cwd: /tmp/neuropulse/ASF-S_Hard_Freezing
+seed: 43
+backfilled: false
+outputs_dir: /kaggle/working/np_outputs/ASF-S_Hard_Freezing/asfs-hard-freezing/20261227-2037-kaggle-c10-conv2net-pgi_aligned-r1-s43
+gpu: Tesla T4
+python: 3.13.16
+torch: 2.11.0+cu130
+duration_min: 19.65
