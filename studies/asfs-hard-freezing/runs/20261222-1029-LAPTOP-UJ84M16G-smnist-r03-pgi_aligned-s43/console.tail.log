@@ -1,4 +1,4 @@
-output: C:/Users/RAVINDU/AppData/Local/Temp/claude/s/821685012299/scratchpad/smnist_r03/pgi_aligned/s43
+smnist_r03/pgi_aligned/s43
 
 === task 1/2: classes [0, 1, 2, 3, 4] (24477 train, 6119 val) ===
     ep   1  train 0.1184/96.46  val 0.0803/97.50  lr 1.2e-03  5.3s  *

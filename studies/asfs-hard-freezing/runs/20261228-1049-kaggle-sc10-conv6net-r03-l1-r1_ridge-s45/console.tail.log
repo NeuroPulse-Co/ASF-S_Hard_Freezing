@@ -1,0 +1,185 @@
+output: /kaggle/working/np_outputs/ASF-S_Hard_Freezing/asfs-hard-freezing/20261228-1049-kaggle-sc10-conv6net-r03-l1-r1_ridge-s45
+
+=== task 1/2: classes [0, 1, 2, 3, 4] (20000 train, 5000 val) ===
+    ep   1  train 1.1725/50.55  val 0.9158/62.28  lr 3.0e-04  6.3s  *
+    ep   2  train 0.9632/60.83  val 0.8631/66.38  lr 3.0e-04  5.4s  *
+    ep   3  train 0.8797/65.05  val 0.6949/73.30  lr 3.0e-04  5.5s  *
+    ep   4  train 0.7925/69.36  val 0.6350/75.24  lr 3.0e-04  5.4s  *
+    ep   5  train 0.7394/71.74  val 0.6049/77.36  lr 3.0e-04  5.5s  *
+    ep   6  train 0.6927/73.70  val 0.5512/79.00  lr 3.0e-04  5.5s  *
+    ep   7  train 0.6448/75.73  val 0.5799/77.74  lr 3.0e-04  5.4s
+    ep   8  train 0.6210/76.69  val 0.5124/80.92  lr 3.0e-04  5.5s  *
+    ep   9  train 0.5955/77.98  val 0.4860/82.02  lr 3.0e-04  5.4s  *
+    ep  10  train 0.5653/78.96  val 0.4953/82.36  lr 3.0e-04  5.4s
+    ep  11  train 0.5506/79.43  val 0.4573/83.34  lr 3.0e-04  5.4s  *
+    ep  12  train 0.5297/80.46  val 0.5297/80.94  lr 3.0e-04  5.4s
+    ep  13  train 0.5076/81.33  val 0.4581/83.20  lr 3.0e-04  5.4s
+    ep  14  train 0.4889/81.88  val 0.4185/85.28  lr 3.0e-04  5.4s  *
+    ep  15  train 0.4796/82.60  val 0.4167/85.12  lr 3.0e-04  5.4s  *
+    ep  16  train 0.4662/82.91  val 0.3981/86.16  lr 3.0e-04  5.4s  *
+    ep  17  train 0.4581/83.33  val 0.4134/84.94  lr 3.0e-04  5.4s
+    ep  18  train 0.4434/83.73  val 0.4253/85.46  lr 3.0e-04  5.4s
+    ep  19  train 0.4369/84.22  val 0.3773/86.98  lr 3.0e-04  5.4s  *
+    ep  20  train 0.4261/84.56  val 0.3983/85.74  lr 3.0e-04  5.4s
+    ep  21  train 0.4179/84.80  val 0.3593/86.90  lr 3.0e-04  5.4s  *
+    ep  22  train 0.4115/85.03  val 0.4181/85.24  lr 3.0e-04  5.3s
+    ep  23  train 0.4003/85.59  val 0.3773/86.52  lr 3.0e-04  5.4s
+    ep  24  train 0.3958/85.89  val 0.3895/85.90  lr 3.0e-04  5.4s
+    ep  25  train 0.3954/85.45  val 0.3983/86.42  lr 3.0e-04  5.4s
+    ep  26  train 0.3867/86.05  val 0.4211/85.82  lr 3.0e-04  5.4s
+    ep  27  train 0.3807/85.92  val 0.4186/84.80  lr 3.0e-04  5.4s
+    ep  28  train 0.3660/86.68  val 0.3784/86.20  lr 3.0e-04  5.3s
+    ep  29  train 0.3644/86.83  val 0.3559/87.08  lr 3.0e-04  5.4s  *
+    ep  30  train 0.3529/87.20  val 0.3631/86.40  lr 3.0e-04  5.4s
+    ep  31  train 0.3551/87.36  val 0.4429/85.76  lr 3.0e-04  5.4s
+    ep  32  train 0.3435/87.45  val 0.3969/86.10  lr 3.0e-04  5.5s
+    ep  33  train 0.3390/87.98  val 0.3718/87.24  lr 3.0e-04  5.4s
+    ep  34  train 0.3357/87.88  val 0.3863/86.28  lr 3.0e-04  5.4s
+    ep  35  train 0.3322/87.92  val 0.3143/88.88  lr 3.0e-04  5.4s  *
+    ep  36  train 0.3276/87.81  val 0.3751/86.88  lr 3.0e-04  5.4s
+    ep  37  train 0.3325/87.88  val 0.3322/88.60  lr 3.0e-04  5.4s
+    ep  38  train 0.3166/88.47  val 0.3600/87.56  lr 3.0e-04  5.4s
+    ep  39  train 0.3174/88.49  val 0.3248/88.38  lr 3.0e-04  5.3s
+    ep  40  train 0.3116/88.68  val 0.3094/89.06  lr 3.0e-04  5.4s  *
+    ep  41  train 0.3088/88.83  val 0.3232/88.26  lr 3.0e-04  5.4s
+    ep  42  train 0.3047/89.08  val 0.3265/88.78  lr 3.0e-04  5.5s
+    ep  43  train 0.2936/89.50  val 0.3696/87.62  lr 3.0e-04  5.4s
+    ep  44  train 0.2993/89.00  val 0.3299/88.02  lr 3.0e-04  5.4s
+    ep  45  train 0.2969/89.30  val 0.3240/89.00  lr 3.0e-04  5.4s
+    ep  46  train 0.2869/89.47  val 0.3241/88.62  lr 3.0e-04  5.3s
+    ep  47  train 0.2894/89.58  val 0.3148/89.44  lr 3.0e-04  5.4s
+    ep  48  train 0.2829/89.75  val 0.3337/88.94  lr 3.0e-04  5.4s
+    ep  49  train 0.2867/89.53  val 0.3607/87.58  lr 3.0e-04  5.4s
+    ep  50  train 0.2749/90.12  val 0.3338/88.88  lr 3.0e-04  5.4s
+    ep  51  train 0.2642/90.48  val 0.3810/87.68  lr 3.0e-05  5.4s
+    ep  52  train 0.2289/91.81  val 0.2733/90.68  lr 3.0e-05  5.4s  *
+    ep  53  train 0.2168/92.14  val 0.2735/90.60  lr 3.0e-05  5.4s
+    ep  54  train 0.2110/92.50  val 0.2688/90.98  lr 3.0e-05  5.5s  *
+    ep  55  train 0.2072/92.70  val 0.2696/91.04  lr 3.0e-05  5.4s
+    ep  56  train 0.2003/92.76  val 0.2698/90.92  lr 3.0e-05  5.4s
+    ep  57  train 0.2008/92.72  val 0.2725/90.98  lr 3.0e-05  5.3s
+    ep  58  train 0.2016/92.75  val 0.2746/90.94  lr 3.0e-05  5.4s
+    ep  59  train 0.1968/92.91  val 0.2703/91.22  lr 3.0e-05  5.4s
+    ep  60  train 0.1916/93.22  val 0.2776/90.98  lr 3.0e-05  5.4s
+    ep  61  train 0.1948/93.02  val 0.2740/90.88  lr 3.0e-05  5.4s
+    ep  62  train 0.1952/93.14  val 0.2727/91.12  lr 3.0e-05  5.4s
+    ep  63  train 0.1921/93.27  val 0.2712/91.16  lr 3.0e-05  5.3s
+    ep  64  train 0.1892/93.38  val 0.2766/91.04  lr 3.0e-05  5.4s
+    ep  65  train 0.1873/93.11  val 0.2719/91.12  lr 3.0e-06  5.5s
+    ep  66  train 0.1888/93.23  val 0.2700/91.20  lr 3.0e-06  5.5s
+    ep  67  train 0.1815/93.55  val 0.2719/91.14  lr 3.0e-06  5.5s
+    ep  68  train 0.1828/93.58  val 0.2716/91.30  lr 3.0e-06  5.4s
+    ep  69  train 0.1813/93.40  val 0.2721/91.10  lr 3.0e-06  5.4s
+    early stop: no val_loss improvement for 15 epochs
+  trained: val acc 90.98 with all units
+  selected {'conv1': 10, 'conv2': 10, 'conv3': 19, 'conv4': 19, 'conv5': 38, 'conv6': 38, 'fc1': 77}: val acc 20.00 before recovery
+  recovered (R1_ridge): val acc 58.12
+  val acc row:  58.12
+
+=== task 2/2: classes [5, 6, 7, 8, 9] (20000 train, 5000 val) ===
+    ep   1  train 1.0138/59.09  val 0.6622/75.34  lr 3.0e-04  7.1s  *
+    ep   2  train 0.6996/74.26  val 0.5230/80.76  lr 3.0e-04  7.1s  *
+    ep   3  train 0.5877/78.66  val 0.4472/83.58  lr 3.0e-04  7.1s  *
+    ep   4  train 0.5251/80.81  val 0.4540/83.12  lr 3.0e-04  7.1s
+    ep   5  train 0.4997/81.71  val 0.3807/86.36  lr 3.0e-04  7.1s  *
+    ep   6  train 0.4548/83.69  val 0.4090/85.52  lr 3.0e-04  7.1s
+    ep   7  train 0.4349/84.59  val 0.3474/88.04  lr 3.0e-04  7.1s  *
+    ep   8  train 0.4121/85.46  val 0.4696/83.48  lr 3.0e-04  7.1s
+    ep   9  train 0.3990/85.71  val 0.3827/86.44  lr 3.0e-04  7.1s
+    ep  10  train 0.3858/86.40  val 0.3598/87.38  lr 3.0e-04  7.2s
+    ep  11  train 0.3756/86.77  val 0.3749/87.02  lr 3.0e-04  7.1s
+    ep  12  train 0.3628/87.20  val 0.3753/86.82  lr 3.0e-04  7.1s
+    ep  13  train 0.3511/87.61  val 0.4475/85.44  lr 3.0e-04  7.1s
+    ep  14  train 0.3492/87.63  val 0.3866/86.44  lr 3.0e-04  7.1s
+    ep  15  train 0.3353/88.00  val 0.3301/87.92  lr 3.0e-04  7.1s  *
+    ep  16  train 0.3269/88.53  val 0.2876/89.90  lr 3.0e-04  7.1s  *
+    ep  17  train 0.3150/89.05  val 0.3854/87.20  lr 3.0e-04  7.1s
+    ep  18  train 0.3150/88.84  val 0.2891/90.04  lr 3.0e-04  7.1s
+    ep  19  train 0.3037/89.39  val 0.2881/90.24  lr 3.0e-04  7.0s
+    ep  20  train 0.3023/89.20  val 0.3707/87.34  lr 3.0e-04  7.1s
+    ep  21  train 0.2891/89.91  val 0.3144/89.20  lr 3.0e-04  7.1s
+    ep  22  train 0.2914/89.97  val 0.2680/90.72  lr 3.0e-04  7.1s  *
+    ep  23  train 0.2880/90.00  val 0.3151/89.72  lr 3.0e-04  7.1s
+    ep  24  train 0.2780/90.15  val 0.3186/89.60  lr 3.0e-04  7.1s
+    ep  25  train 0.2717/90.33  val 0.3087/90.10  lr 3.0e-04  7.1s
+    ep  26  train 0.2721/90.47  val 0.3495/88.64  lr 3.0e-04  7.0s
+    ep  27  train 0.2681/90.61  val 0.2834/90.20  lr 3.0e-04  7.1s
+    ep  28  train 0.2549/90.91  val 0.2673/91.26  lr 3.0e-04  7.1s  *
+    ep  29  train 0.2633/90.81  val 0.2769/90.56  lr 3.0e-04  7.0s
+    ep  30  train 0.2588/91.19  val 0.2508/91.56  lr 3.0e-04  7.1s  *
+    ep  31  train 0.2518/90.99  val 0.2897/90.24  lr 3.0e-04  7.1s
+    ep  32  train 0.2491/91.12  val 0.3246/89.56  lr 3.0e-04  7.1s
+    ep  33  train 0.2401/91.83  val 0.2487/91.36  lr 3.0e-04  7.2s  *
+    ep  34  train 0.2453/91.50  val 0.2411/91.40  lr 3.0e-04  7.1s  *
+    ep  35  train 0.2387/91.42  val 0.3848/87.64  lr 3.0e-04  7.1s
+    ep  36  train 0.2374/91.55  val 0.2361/91.80  lr 3.0e-04  7.1s  *
+    ep  37  train 0.2333/91.73  val 0.4529/86.42  lr 3.0e-04  7.1s
+    ep  38  train 0.2302/91.82  val 0.2093/92.54  lr 3.0e-04  7.1s  *
+    ep  39  train 0.2327/91.64  val 0.3018/88.80  lr 3.0e-04  7.2s
+    ep  40  train 0.2269/91.95  val 0.2966/90.44  lr 3.0e-04  7.1s
+    ep  41  train 0.2240/92.09  val 0.2350/91.94  lr 3.0e-04  7.2s
+    ep  42  train 0.2272/91.98  val 0.2827/90.22  lr 3.0e-04  7.2s
+    ep  43  train 0.2162/92.39  val 0.2800/91.20  lr 3.0e-04  7.1s
+    ep  44  train 0.2175/92.12  val 0.2994/90.38  lr 3.0e-04  7.1s
+    ep  45  train 0.2160/92.56  val 0.2325/92.20  lr 3.0e-04  7.3s
+    ep  46  train 0.2106/92.44  val 0.3134/89.64  lr 3.0e-04  7.1s
+    ep  47  train 0.2084/92.78  val 0.2338/92.62  lr 3.0e-04  7.0s
+    ep  48  train 0.2124/92.67  val 0.2691/91.18  lr 3.0e-04  7.1s
+    ep  49  train 0.2137/92.66  val 0.3149/90.28  lr 3.0e-05  7.1s
+    ep  50  train 0.1820/93.54  val 0.1831/93.36  lr 3.0e-05  7.1s  *
+    ep  51  train 0.1616/94.42  val 0.1837/93.70  lr 3.0e-05  7.1s
+    ep  52  train 0.1595/94.49  val 0.1827/93.72  lr 3.0e-05  7.1s  *
+    ep  53  train 0.1546/94.73  val 0.1833/93.80  lr 3.0e-05  7.1s
+    ep  54  train 0.1546/94.66  val 0.1824/93.88  lr 3.0e-05  7.1s  *
+    ep  55  train 0.1495/94.81  val 0.1811/93.72  lr 3.0e-05  7.3s  *
+    ep  56  train 0.1514/94.62  val 0.1804/93.82  lr 3.0e-05  7.1s  *
+    ep  57  train 0.1527/94.56  val 0.1829/93.66  lr 3.0e-05  7.1s
+    ep  58  train 0.1504/94.83  val 0.1771/94.00  lr 3.0e-05  7.1s  *
+    ep  59  train 0.1472/94.85  val 0.1798/93.86  lr 3.0e-05  7.1s
+    ep  60  train 0.1461/95.15  val 0.1832/93.68  lr 3.0e-05  7.1s
+    ep  61  train 0.1510/94.44  val 0.1876/93.64  lr 3.0e-05  7.1s
+    ep  62  train 0.1477/94.92  val 0.1766/94.10  lr 3.0e-05  7.2s  *
+    ep  63  train 0.1476/94.89  val 0.1792/94.14  lr 3.0e-05  7.2s
+    ep  64  train 0.1499/94.69  val 0.1776/93.92  lr 3.0e-05  7.1s
+    ep  65  train 0.1462/94.96  val 0.1798/93.78  lr 3.0e-05  7.2s
+    ep  66  train 0.1396/95.08  val 0.1784/94.04  lr 3.0e-05  7.1s
+    ep  67  train 0.1411/95.14  val 0.1825/93.88  lr 3.0e-05  7.1s
+    ep  68  train 0.1405/95.22  val 0.1739/94.22  lr 3.0e-05  7.2s  *
+    ep  69  train 0.1405/95.02  val 0.1764/94.24  lr 3.0e-05  7.1s
+    ep  70  train 0.1432/95.08  val 0.1765/94.18  lr 3.0e-05  7.1s
+    ep  71  train 0.1395/95.08  val 0.1821/93.90  lr 3.0e-05  7.1s
+    ep  72  train 0.1398/95.02  val 0.1821/93.90  lr 3.0e-05  7.1s
+    ep  73  train 0.1433/95.05  val 0.1803/94.10  lr 3.0e-05  7.1s
+    ep  74  train 0.1380/95.02  val 0.1873/93.82  lr 3.0e-05  7.1s
+    ep  75  train 0.1428/95.06  val 0.1810/94.18  lr 3.0e-05  7.1s
+    ep  76  train 0.1383/95.14  val 0.1840/94.30  lr 3.0e-05  7.2s
+    ep  77  train 0.1390/95.12  val 0.1735/94.14  lr 3.0e-05  7.2s  *
+    ep  78  train 0.1417/94.98  val 0.1787/94.22  lr 3.0e-05  7.0s
+    ep  79  train 0.1407/95.15  val 0.1789/93.84  lr 3.0e-05  7.2s
+    ep  80  train 0.1389/95.17  val 0.1781/94.34  lr 3.0e-05  7.1s
+    ep  81  train 0.1344/95.41  val 0.1772/94.26  lr 3.0e-05  7.1s
+    ep  82  train 0.1371/95.17  val 0.1773/94.18  lr 3.0e-05  7.1s
+    ep  83  train 0.1363/95.19  val 0.1735/94.26  lr 3.0e-05  7.1s
+    ep  84  train 0.1359/95.15  val 0.1783/94.16  lr 3.0e-05  7.1s
+    ep  85  train 0.1335/95.38  val 0.1774/93.94  lr 3.0e-05  7.1s
+    ep  86  train 0.1402/95.20  val 0.1714/94.16  lr 3.0e-05  7.1s  *
+    ep  87  train 0.1324/95.39  val 0.1784/94.06  lr 3.0e-05  7.2s
+    ep  88  train 0.1310/95.44  val 0.1771/94.06  lr 3.0e-05  7.2s
+    ep  89  train 0.1326/95.42  val 0.1825/94.12  lr 3.0e-05  7.1s
+    ep  90  train 0.1245/95.62  val 0.1828/93.92  lr 3.0e-05  7.1s
+    ep  91  train 0.1340/95.38  val 0.1766/93.96  lr 3.0e-05  7.1s
+    ep  92  train 0.1262/95.55  val 0.1816/94.14  lr 3.0e-05  7.1s
+    ep  93  train 0.1340/95.36  val 0.1697/94.28  lr 3.0e-05  7.1s  *
+    ep  94  train 0.1295/95.53  val 0.1763/94.18  lr 3.0e-05  7.1s
+    ep  95  train 0.1290/95.45  val 0.1770/94.22  lr 3.0e-05  7.0s
+    ep  96  train 0.1329/95.41  val 0.1742/94.24  lr 3.0e-05  7.1s
+    ep  97  train 0.1223/95.53  val 0.1750/94.26  lr 3.0e-05  7.1s
+    ep  98  train 0.1245/95.71  val 0.1786/94.28  lr 3.0e-05  7.2s
+    ep  99  train 0.1313/95.33  val 0.1736/94.24  lr 3.0e-05  7.1s
+    ep 100  train 0.1311/95.40  val 0.1794/94.02  lr 3.0e-05  7.1s
+  trained: val acc 94.28 with all units
+  selected {'conv1': 10, 'conv2': 10, 'conv3': 19, 'conv4': 19, 'conv5': 38, 'conv6': 38, 'fc1': 77}: val acc 20.00 before recovery
+  recovered (R1_ridge): val acc 73.94
+  val acc row:  58.12  73.94
+
+ACC (val) 66.03  BWT (val) 0.0000  ACC (test) 66.26

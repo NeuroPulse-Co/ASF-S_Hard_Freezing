@@ -1,0 +1,21 @@
+id: 20261228-1106-kaggle-sc10-conv6net-r03-pgi_aligned-r1_ridge-s45
+study: asfs-hard-freezing
+author: Ravindu Wanigasooriya
+host: kaggle
+started: '2026-12-28T11:06:57+00:00'
+finished: '2026-12-28T11:24:39+00:00'
+exit_code: 0
+commit: aa05b95
+branch: pipeline
+dirty: false
+command: /usr/bin/python3 scripts/run_sequence.py --config configs/split_cifar10_conv6net.yaml --set scorer=pgi_aligned
+  --set recovery.tier=R1_ridge --set alloc.rho=0.3 --set val_fraction=0.2 --set recovery.patience=30 --set
+  calib_samples=20000 --set deterministic=true
+cwd: /tmp/neuropulse/ASF-S_Hard_Freezing
+seed: 45
+backfilled: false
+outputs_dir: /kaggle/working/np_outputs/ASF-S_Hard_Freezing/asfs-hard-freezing/20261228-1106-kaggle-sc10-conv6net-r03-pgi_aligned-r1_ridge-s45
+gpu: Tesla T4
+python: 3.13.16
+torch: 2.11.0+cu130
+duration_min: 17.7

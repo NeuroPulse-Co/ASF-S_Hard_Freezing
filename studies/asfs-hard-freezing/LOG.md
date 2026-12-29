@@ -1,6 +1,82 @@
 <!-- Lab log for study `asfs-hard-freezing`. Newest entry first.
      Add an entry with `record.py log asfs-hard-freezing`; the format is in standards/RECORDS.md. -->
 
+# 2026-12-29 — Conv6Net pilot: trained output-layer recovery (R1) fails, hides any difference between scorers, and a direct calculation does 22 points better
+Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: kaggle (2 × Tesla T4) · Commit: aa05b95 · Runs: *-kaggle-sc10-conv6net-r03-* (35 runs)
+
+## Run
+This is the first continual-learning run of the harness on a GPU: Split-CIFAR-10 (2 tasks of 5 classes) with Conv6Net.
+Each task keeps 30% of the units in every layer. The runs are exploratory: the success criterion in `study.yaml` is
+about Split-CIFAR-100. They were started with `notebooks/kaggle_conv6net_split_cifar10_pilot.ipynb`.
+
+Settings that differ from the config file, and why:
+- `alloc.rho=0.3`: with the default of 0.5, the last task would keep every unit that is left.
+- `val_fraction=0.2`: PGI needs at least 10 misclassified validation images per class. All 5 classes were usable in
+  every PGI run.
+- `recovery.patience=30`: in a trial on the paper authors' checkpoint, a pruned Conv6Net stayed near chance for 5 or more
+  epochs, so the default of 10 could have stopped runs too early.
+- `calib_samples=20000`: `R1_ridge` then uses all training images of the task, like R1.
+
+`R1_ridge` retrains only the output layer, like R1, but calculates it directly with ridge regression.
+
+| What | Command or run id | Result |
+|---|---|---|
+| 7 setups × seeds 42 to 46 | `python scripts/run_sequence.py --config configs/split_cifar10_conv6net.yaml --set scorer=<s> --set recovery.tier=<t> --set alloc.rho=0.3 --set val_fraction=0.2 --set recovery.patience=30 --set calib_samples=20000 --set deterministic=true` | 35 runs, exit code 0, 7 hours 40 minutes on 2 GPUs |
+| Paired summaries | `python scripts/aggregate.py <runs> --by scorer tier --metric acc_test --paired-ref <scorer=l1, scorer=pgi_aligned, tier=R1>` | [against L1](results/20261228-sc10-conv6net-r03-acc-test-vs-l1.csv), [against PGI](results/20261228-sc10-conv6net-r03-acc-test-vs-pgi.csv), [against R1](results/20261228-sc10-conv6net-r03-acc-test-vs-r1.csv) |
+
+Test accuracy after the whole sequence (mean over 5 seeds, ± standard deviation for the average). Chance is 20%. Before
+pruning, validation accuracy was 91.9% on task 1 and about 95% on task 2.
+
+| Scorer | Recovery | Average | Task 1 | Task 2 |
+|---|---|---|---|---|
+| L1 magnitude (`l1`) | R1 | 42.53 ± 1.58 | 35.28 | 49.78 |
+| PGI (`pgi_aligned`) | R1 | 42.32 ± 4.14 | 33.33 | 51.32 |
+| PGI with random directions (`pgi_randdir`) | R1 | 41.72 ± 2.06 | 31.10 | 52.33 |
+| Random (`random`) | R1 | 39.95 ± 3.06 | 34.23 | 45.67 |
+| L1 magnitude (`l1`) | R1_ridge | 65.29 ± 1.15 | 56.80 | 73.77 |
+| PGI (`pgi_aligned`) | R1_ridge | 63.96 ± 0.42 | 55.42 | 72.51 |
+| PGI (`pgi_aligned`) | R3 | 89.95 ± 0.26 | 86.45 | 93.45 |
+
+Paired differences in average test accuracy, with 95% confidence intervals:
+
+| Difference | Mean | Interval | Standard deviation between seeds |
+|---|---|---|---|
+| PGI − L1, both R1 | −0.21 | [−7.14, +6.73] | 5.59 |
+| PGI − PGI with random directions, both R1 | +0.60 | [−6.35, +7.56] | 5.60 |
+| PGI − random, both R1 | +2.37 | [−2.00, +6.75] | 3.52 |
+| L1 − random, both R1 | +2.58 | [−2.99, +8.15] | 4.49 |
+| PGI − L1, both R1_ridge | −1.32 | [−3.02, +0.37] | 1.36 |
+| L1: R1_ridge − R1 | +22.76 | [+19.93, +25.58] | 2.27 |
+| PGI: R1_ridge − R1 | +21.64 | [+16.38, +26.91] | 4.24 |
+| PGI: R3 − R1_ridge | +25.99 | [+25.25, +26.73] | 0.59 |
+
+## Findings
+- **R1 does not work here.** It ends at about 42%, and it cannot separate any scorer from random choice.
+- **Much of that loss comes from how the output layer is trained, not from the units.** With the same scorer, calculating
+  the output layer directly gives about 22 points more.
+- **Retraining only the output layer is still far from enough.** With PGI, retraining the task's own units too (R3) is
+  26 points better than the direct calculation, and R3 stays within about 6 points of the unpruned network on
+  task 1 and 2 points on task 2 (validation).
+- **PGI does not beat L1.** With `R1_ridge`, L1 was ahead for 4 of 5 seeds, by 1.32 points on average, but the interval
+  includes 0.
+- **Whether PG1 matters cannot be judged from these runs.** R1 is too noisy, and with 5 classes the 4 directions cover almost
+  the whole output space.
+- Backward transfer was exactly 0 in all 35 runs. This checks the freezing code; it is not a result.
+- A likely reason for R1's low accuracy is slow training: the learning rate is 1e-4, and in the logs we looked at the
+  loss was still falling slowly when recovery ended. We did not test other learning rates here.
+- Limits: one dataset, 2 tasks, one pruning level. `random` and `pgi_randdir` were not run with `R1_ridge`, so we do not
+  know whether scoring beats random choice there. All R3 recoveries reached the limit of 100 epochs, so R3 may be
+  slightly underestimated.
+
+## Next
+- [ ] Decide, before the first Split-CIFAR-100 run, which output-layer-only recovery the success criterion uses. It now says
+      R1. `R1_ridge` answers the same question with less noise. Record the reason for any change.
+- [ ] Decide the number of seeds. With `R1_ridge`, the PGI − L1 difference varied by 1.36 points between seeds. That gives an
+      interval of about ±1.7 points with 5 seeds and ±1.0 with 10. The limit in the criterion is 1 point.
+- [ ] Discuss with the supervisors what output-layer-only recovery should show at 10% of the units per task, given the
+      26-point gap at 30%.
+- [ ] Include `pgi_randdir` and `random` with the chosen recovery in the Split-CIFAR-100 runs.
+
 # 2026-12-28 — On single-task CIFAR-10, every scoring rule beats random choice, but PGI's lead over L1 is not certain
 Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: kaggle (2 × Tesla T4) · Commit: 32b7398 (pipeline check) and 17f65ba (comparison), same harness code · Runs: 20261227-*-kaggle-c10-conv2net-* (14 runs)
 
@@ -59,8 +135,9 @@ ran on a laptop, and their scripts are not in the repository.
   reference without correcting for multiple comparisons.
 
 ## Next
-- [ ] Run Conv6Net on Split-CIFAR-10 (2 tasks of 5 classes, `alloc.rho=0.3`) as a pilot, including `pgi_randdir`.
-- [ ] Use the pilot to check whether 5 seeds are enough for Split-CIFAR-100. Here the PGI − L1 difference had a standard
+- [x] Run Conv6Net on Split-CIFAR-10 (2 tasks of 5 classes, `alloc.rho=0.3`) as a pilot, including `pgi_randdir`
+      (done 2026-12-28).
+- [x] Use the pilot to check whether 5 seeds are enough for Split-CIFAR-100. Here the PGI − L1 difference had a standard
       deviation of 1.92 points between seeds. With 5 seeds that gives an interval of about ±2.4 points, too wide for the
       1-point limit in the success criterion. Averaging over 10 tasks may reduce it. Any change to the number of seeds
       must be made in `study.yaml` before the first Split-CIFAR-100 run.

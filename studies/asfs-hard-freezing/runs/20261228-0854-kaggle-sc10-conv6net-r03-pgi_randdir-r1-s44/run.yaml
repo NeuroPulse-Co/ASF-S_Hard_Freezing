@@ -1,0 +1,21 @@
+id: 20261228-0854-kaggle-sc10-conv6net-r03-pgi_randdir-r1-s44
+study: asfs-hard-freezing
+author: Ravindu Wanigasooriya
+host: kaggle
+started: '2026-12-28T08:54:06+00:00'
+finished: '2026-12-28T09:19:34+00:00'
+exit_code: 0
+commit: aa05b95
+branch: pipeline
+dirty: false
+command: /usr/bin/python3 scripts/run_sequence.py --config configs/split_cifar10_conv6net.yaml --set scorer=pgi_randdir
+  --set recovery.tier=R1 --set alloc.rho=0.3 --set val_fraction=0.2 --set recovery.patience=30 --set calib_samples=20000
+  --set deterministic=true
+cwd: /tmp/neuropulse/ASF-S_Hard_Freezing
+seed: 44
+backfilled: false
+outputs_dir: /kaggle/working/np_outputs/ASF-S_Hard_Freezing/asfs-hard-freezing/20261228-0854-kaggle-sc10-conv6net-r03-pgi_randdir-r1-s44
+gpu: Tesla T4
+python: 3.13.16
+torch: 2.11.0+cu130
+duration_min: 25.47
