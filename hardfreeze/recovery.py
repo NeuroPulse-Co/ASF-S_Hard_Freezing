@@ -44,6 +44,23 @@ def head_features(net, task, loader, max_batches=None):
     return torch.cat(feats), torch.cat(ys)
 
 
+def _solve_shifted(G, B, shifts):
+    """
+    [(G + s·I)⁻¹ B for s in shifts] for a symmetric positive semi-definite G, from one eigendecomposition.
+    eigh can fail to converge when most eigenvalues are exactly 0, i.e. when most units feeding the head are inactive.
+    Only then is every shifted system, which is well conditioned, solved on its own.
+    """
+    try:
+        evals, Q = torch.linalg.eigh(G)
+    except torch.linalg.LinAlgError:
+        if not bool(torch.isfinite(G).all()):               # a broken network, not a numerical accident
+            raise
+        eye = torch.eye(len(G), dtype=G.dtype, device=G.device)
+        return [torch.linalg.solve(G + s * eye, B) for s in shifts]
+    QtB = Q.T @ B
+    return [Q @ (QtB / (evals.clamp_min(0) + s)[:, None]) for s in shifts]
+
+
 @torch.no_grad()
 def ridge_fit(X, y, n_classes, lambdas, Xv, yv):
     """
@@ -57,18 +74,11 @@ def ridge_fit(X, y, n_classes, lambdas, Xv, yv):
     mu, tbar = X.mean(0), T.mean(0)
     Xc, Tc = X - mu, T - tbar
     scale = float((Xc * Xc).sum()) / D + 1e-12
-    results = []
+    shifts = [lam * scale for lam in lambdas]
     if N < D:
-        evals, Q = torch.linalg.eigh(Xc @ Xc.T)
-        QtT = Q.T @ Tc
-        for lam in lambdas:
-            alpha = Q @ (QtT / (evals.clamp_min(0) + lam * scale)[:, None])
-            results.append(Xc.T @ alpha)
+        results = [Xc.T @ alpha for alpha in _solve_shifted(Xc @ Xc.T, Tc, shifts)]
     else:
-        evals, Q = torch.linalg.eigh(Xc.T @ Xc)
-        QtB = Q.T @ (Xc.T @ Tc)
-        for lam in lambdas:
-            results.append(Q @ (QtB / (evals.clamp_min(0) + lam * scale)[:, None]))
+        results = _solve_shifted(Xc.T @ Xc, Xc.T @ Tc, shifts)
     accs = []
     for W in results:
         b = tbar - mu @ W
