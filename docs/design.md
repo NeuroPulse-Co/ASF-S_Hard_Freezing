@@ -71,7 +71,7 @@ All of them need a task head with at least 3 classes, and raise `PGIUndefined` o
 
 ```bash
 pip install -r requirements.txt                       # on the GPU server: install the CUDA build of torch first
-python -m pytest tests -q                             # 46 tests, CPU, under a minute
+python -m pytest tests -q                             # 49 tests, CPU, under a minute
 python scripts/run_sequence.py --config configs/smoke_synthetic.yaml --out outputs/smoke   # seconds, no download
 # a recorded run (writes to $NP_OUTPUTS/<repo>/<study>/<run-id>/):
 uv run tools/record.py run asfs-hard-freezing --tag c100-pgi-r1 --seed 42 -- \

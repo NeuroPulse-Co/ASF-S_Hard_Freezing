@@ -1,6 +1,80 @@
 <!-- Lab log for study `asfs-hard-freezing`. Newest entry first.
      Add an entry with `record.py log asfs-hard-freezing`; the format is in standards/RECORDS.md. -->
 
+# 2026-12-30 — Conv6Net pilot completed: scoring beats random choice, PGI's real directions do no better than random ones, and the choice of units hardly matters once they are retrained
+Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: kaggle (2 × Tesla T4) · Commit: 782f153 (25 new runs) and aa05b95 (35 earlier runs) · Runs: 20261228-, 20261229- and 20261230-*-kaggle-sc10-conv6net-r03-* (60 runs)
+
+## Run
+This fills the gaps in the pilot of 2026-12-29, so that all 4 scorers are now combined with all 3 kinds of recovery. The
+benchmark and settings are the same: Split-CIFAR-10 (2 tasks of 5 classes), Conv6Net, 30% of the units per task. The runs
+are exploratory: the success criterion in `study.yaml` is about Split-CIFAR-100.
+
+| What | Command or run id | Result |
+|---|---|---|
+| 5 new setups × seeds 42 to 46: `pgi_randdir` and `random` with `R1_ridge`; `l1`, `pgi_randdir` and `random` with `R3` | the command of 2026-12-29, started with the updated `notebooks/kaggle_conv6net_split_cifar10_pilot.ipynb` | 25 runs, exit code 0, 6 hours 39 minutes on 2 GPUs |
+| Paired summaries of all 60 runs | `python scripts/aggregate.py <runs> --by scorer tier --metric acc_test --paired-ref <scorer=l1, scorer=pgi_aligned, scorer=random, tier=R1, tier=R1_ridge>` | [against L1](results/20261230-sc10-conv6net-r03-acc-test-vs-l1.csv), [against PGI](results/20261230-sc10-conv6net-r03-acc-test-vs-pgi.csv), [against random](results/20261230-sc10-conv6net-r03-acc-test-vs-random.csv), [against R1](results/20261230-sc10-conv6net-r03-acc-test-vs-r1.csv), [against R1_ridge](results/20261230-sc10-conv6net-r03-acc-test-vs-r1-ridge.csv) |
+
+**Can the old and new runs be compared?** Yes. The GPU model, PyTorch version and settings are the same. For each seed, all
+12 setups started from the same trained network (the best validation loss before pruning task 1 is identical). The harness
+changed in one place between the two commits: `ridge_fit` got a fallback for the case where its eigenvalue routine does not
+converge. A small local test had crashed there, with 17 of 256 units active. When the routine converges, the new code gives
+exactly the same result as before (10 of 10 test cases). The runs do not record whether the fallback was used.
+
+Test accuracy after the whole sequence (mean over 5 seeds ± standard deviation). Chance is 20%.
+
+| Scorer | R1 | R1_ridge | R3 |
+|---|---|---|---|
+| L1 magnitude (`l1`) | 42.53 ± 1.58 | 65.29 ± 1.15 | **90.18 ± 0.26** |
+| PGI (`pgi_aligned`) | 42.32 ± 4.14 | 63.96 ± 0.42 | 89.95 ± 0.26 |
+| PGI with random directions (`pgi_randdir`) | 41.72 ± 2.06 | **64.36 ± 1.39** | **89.88 ± 0.15** |
+| Random (`random`) | 39.95 ± 3.06 | **60.48 ± 2.30** | **89.62 ± 0.30** |
+
+The bold values are new. Paired differences in average test accuracy, with 95% confidence intervals:
+
+| Difference | R1 | R1_ridge | R3 |
+|---|---|---|---|
+| L1 − random | +2.58 [−2.99, +8.15] | +4.81 [+1.52, +8.10] | +0.56 [+0.18, +0.94] |
+| PGI − random | +2.37 [−2.00, +6.75] | +3.48 [+0.51, +6.45] | +0.33 [+0.05, +0.61] |
+| PGI with random directions − random | +1.77 [−3.33, +6.87] | +3.88 [+0.05, +7.71] | +0.26 [−0.20, +0.71] |
+| PGI − L1 | −0.21 [−7.14, +6.73] | −1.32 [−3.02, +0.37] | −0.23 [−0.58, +0.12] |
+| PGI − PGI with random directions | +0.60 [−6.35, +7.56] | −0.40 [−2.33, +1.54] | +0.07 [−0.40, +0.54] |
+
+| R3 − R1_ridge, same scorer | Mean and interval |
+|---|---|
+| L1 | +24.89 [+23.59, +26.20] |
+| PGI | +25.99 [+25.25, +26.73] |
+| PGI with random directions | +25.52 [+23.89, +27.15] |
+| Random | +29.14 [+26.46, +31.82] |
+
+## Findings
+- **Scoring beats random choice.** With `R1_ridge`, L1, PGI and PGI with random directions were each ahead of random choice
+  for all 5 seeds, by 3.5 to 4.8 points on average. `R1` had been too noisy to show this.
+- **PGI's real directions did no better than random ones.** The difference was −0.40 points with `R1_ridge` and +0.07 with
+  R3, and both intervals include 0. This fits the view that PGI's gain over random choice comes from how strongly a unit
+  affects the outputs, not from the first principal gradient (PG1). It does not prove it: with 5 classes, the 4 directions
+  cover almost the whole output space.
+- **PGI does not beat L1.** L1 had the higher average with every kind of recovery, but all three intervals include 0. With
+  R3 the interval is narrow: on this benchmark, any advantage of PGI over L1 is unlikely to be above about 0.1 points.
+- **Once the kept units are retrained, it hardly matters which ones they are.** With R3, the best scorer (L1) is 0.56 points
+  ahead of random choice, and all four scorers lie between 89.6% and 90.2%.
+- **Retraining only the output layer stays far behind for every scorer,** by 25 to 29 points. The gap is largest for random
+  choice.
+- Backward transfer was exactly 0 in all 60 runs. This checks the freezing code; it is not a result.
+- Limits: one dataset, 2 tasks, one pruning level (30% per task). A smaller share, such as the 10% planned for
+  Split-CIFAR-100, may make the choice of units matter more. The intervals are not corrected for the number of
+  comparisons, and some only just exclude 0, so they should be read together with the agreement between seeds. 35 of the 40
+  R3 recoveries reached the limit of 100 epochs, so R3 may be slightly underestimated. `R1_ridge` chose the smallest λ
+  offered (0.001) in 33 of 40 fits, so smaller values may help a little.
+
+## Next
+- [ ] Decide, before the first Split-CIFAR-100 run, which recovery the success criterion uses (R1, `R1_ridge` or R3), and
+      record the reason. With R3 the scorers differ by about half a point here; with `R1_ridge` they differ more, but
+      accuracy is 25 points lower.
+- [ ] Discuss with the supervisors whether the research question should move from "which score" to "when does the choice of
+      units matter", since recovery changed accuracy far more than the scorer did.
+- [ ] Before any Split-CIFAR-100 run, test a 10% share per task cheaply, to see whether the choice of units matters more
+      with R3 when fewer units are kept.
+
 # 2026-12-29 — Conv6Net pilot: trained output-layer recovery (R1) fails, hides any difference between scorers, and a direct calculation does 22 points better
 Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: kaggle (2 × Tesla T4) · Commit: aa05b95 · Runs: *-kaggle-sc10-conv6net-r03-* (35 runs)
 
