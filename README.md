@@ -38,7 +38,7 @@ Backward transfer measures forgetting. We report it too, but it is zero by const
 | `hardfreeze/` | The harness: maskable models, ownership and freezing, the ASF-S maths (`asfs/`), scorers (`scores/`), allocation, recovery tiers, the per-task loop |
 | `configs/` | Run configurations: smoke runs, regression anchors, primary and supplementary benchmarks |
 | `scripts/` | `run_sequence.py` (one task sequence) and `aggregate.py` (seeds → mean, 95% confidence interval, paired differences) |
-| `notebooks/` | Runs on Kaggle's free GPUs, with instructions inside. `kaggle_conv2net_cifar10.ipynb`: the Conv2Net pipeline check and a scorer comparison on single-task CIFAR-10. `kaggle_conv6net_split_cifar10_pilot.ipynb`: the Conv6Net pilot on Split-CIFAR-10 |
+| `notebooks/` | Runs on Kaggle's free GPUs, with instructions inside. `kaggle_conv2net_cifar10.ipynb`: the Conv2Net pipeline check and a scorer comparison on single-task CIFAR-10. `kaggle_conv6net_split_cifar10_pilot.ipynb`: the Conv6Net pilot on Split-CIFAR-10. `kaggle_conv6net_split_cifar10_10pct.ipynb`: the same test with 10% of the units kept per task instead of 30% |
 | `tests/` | Invariant tests: frozen units unchanged, backward transfer 0, compact task models equal the full network, PGI unaffected by filter rescaling, its old formula equal to our W1 code |
 | `docs/design.md` | How the harness works and why |
 
