@@ -1,6 +1,84 @@
 <!-- Lab log for study `asfs-hard-freezing`. Newest entry first.
      Add an entry with `record.py log asfs-hard-freezing`; the format is in standards/RECORDS.md. -->
 
+# 2026-12-31 — With 10% of the units kept, it is undecided whether the choice of units matters: with R3, random choice is about 1 point behind L1, and the interval includes 0
+Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: kaggle (2 × Tesla T4) · Commit: 2274486 · Runs: 20261230-*-kaggle-sc10-conv6net-r01-* (40 runs)
+
+## Run
+The pilot kept 30% of the units per task. With R3, the choice of units then hardly mattered. This test asks whether that
+changes with 10% per task, the share planned for Split-CIFAR-100. The share is the only setting that differs from the pilot:
+Split-CIFAR-10 (2 tasks of 5 classes), Conv6Net, seeds 42 to 46. The runs are exploratory. The success criterion in
+`study.yaml` is about Split-CIFAR-100.
+
+| What | Command or run id | Result |
+|---|---|---|
+| 4 scorers × `R1_ridge` and `R3` × seeds 42 to 46 | `python scripts/run_sequence.py --config configs/split_cifar10_conv6net.yaml --set scorer=<s> --set recovery.tier=<t> --set alloc.rho=0.1 --set val_fraction=0.2 --set recovery.patience=30 --set calib_samples=20000 --set deterministic=true`, started with `notebooks/kaggle_conv6net_split_cifar10_10pct.ipynb` | 40 runs, exit code 0, 9 hours 52 minutes on 2 GPUs |
+| Paired summaries | `python scripts/aggregate.py <runs> --by scorer tier --metric acc_test --paired-ref <scorer=l1, scorer=pgi_aligned, scorer=random, tier=R1_ridge>` | [against L1](results/20261230-sc10-conv6net-r01-acc-test-vs-l1.csv), [against PGI](results/20261230-sc10-conv6net-r01-acc-test-vs-pgi.csv), [against random](results/20261230-sc10-conv6net-r01-acc-test-vs-random.csv), [against R1_ridge](results/20261230-sc10-conv6net-r01-acc-test-vs-r1-ridge.csv) |
+| Accuracy during R3 retraining | `recovery_curve.csv` in each run folder | [best validation accuracy so far, by number of passes](results/20261230-sc10-conv6net-r01-r3-recovery-curves.csv) |
+
+For each seed, all 8 setups started from the same trained network, and it was the pilot's network.
+
+**The rule, fixed before the runs** (written in the notebook at commit 2274486). It uses L1 minus random choice with R3, in
+average test accuracy. If the 95% interval is entirely above 1 point, the choice of units matters. If it is entirely below 1
+point, it hardly matters. Anything else is undecided and needs more seeds.
+
+**Result: undecided.** The difference is +1.15 points, with an interval of [−0.35, +2.66].
+
+Test accuracy after both tasks (mean over 5 seeds ± standard deviation). Chance is 20%.
+
+| Scorer | R1_ridge | R3 | R3, task 1 | R3, task 2 |
+|---|---|---|---|---|
+| L1 magnitude (`l1`) | 50.03 ± 2.94 | 76.88 ± 0.58 | 68.75 | 85.00 |
+| PGI (`pgi_aligned`) | 48.81 ± 4.19 | 76.87 ± 0.49 | 68.95 | 84.78 |
+| PGI with random directions (`pgi_randdir`) | 49.77 ± 1.68 | 76.50 ± 0.66 | 68.72 | 84.28 |
+| Random (`random`) | 48.26 ± 3.93 | 75.72 ± 0.70 | 67.26 | 84.18 |
+
+Paired differences in average test accuracy, with 95% confidence intervals. The 30% columns are the pilot (2026-12-30):
+
+| Difference | R1_ridge, 10% | R1_ridge, 30% | R3, 10% | R3, 30% |
+|---|---|---|---|---|
+| L1 − random | +1.77 [−3.17, +6.71] | +4.81 [+1.52, +8.10] | **+1.15 [−0.35, +2.66]** | +0.56 [+0.18, +0.94] |
+| PGI − random | +0.55 [−1.59, +2.68] | +3.48 [+0.51, +6.45] | +1.15 [−0.07, +2.36] | +0.33 [+0.05, +0.61] |
+| PGI − L1 | −1.23 [−6.40, +3.95] | −1.32 [−3.02, +0.37] | −0.01 [−0.86, +0.85] | −0.23 [−0.58, +0.12] |
+| PGI − PGI with random directions | −0.97 [−7.66, +5.73] | −0.40 [−2.33, +1.54] | +0.37 [−0.07, +0.80] | +0.07 [−0.40, +0.54] |
+
+Accuracy during R3 retraining: best validation accuracy so far, mean over both tasks and 5 seeds. This table was not part of
+the rule.
+
+| Passes over the data | 2 | 5 | 10 | 20 | 50 | 100 |
+|---|---|---|---|---|---|---|
+| L1 | 58.2 | 65.2 | 68.7 | 71.5 | 75.0 | 77.3 |
+| Random | 57.0 | 62.7 | 66.0 | 69.0 | 73.0 | 76.0 |
+| L1 − random | +1.14 [−1.11, +3.39] | +2.45 [−0.93, +5.82] | +2.75 [+0.47, +5.02] | +2.49 [+0.78, +4.21] | +1.92 [+0.24, +3.61] | +1.26 [−0.06, +2.58] |
+
+## Findings
+- **The main question stays open.** With R3, L1 was ahead of random choice for 4 of 5 seeds, by 1.15 points on average. The
+  data fit anything from no advantage to one of 2.7 points.
+- **We cannot say that the choice matters more at 10% than at 30%.** The gap to random choice is 0.60 points larger, with an
+  interval of [−1.06, +2.26].
+- **A good choice seems to be a head start that retraining partly removes.** After 10 to 20 passes, L1 was about 2.5 points
+  ahead of random choice, and after 100 passes about 1.3 points (validation). We looked at this after seeing the main
+  result, so it is an observation and not a test.
+- **PGI and L1 cannot be told apart** with R3: −0.01 points [−0.86, +0.85].
+- **PGI's real directions show no certain advantage over random ones** with R3: +0.37 points [−0.07, +0.80]. PGI was ahead for
+  4 of 5 seeds.
+- **Recovery still matters far more.** R3 is about 27 points better than `R1_ridge` for every scorer. Going from 30% to 10%
+  of the units costs 13 to 14 points with R3.
+- **`R1_ridge` no longer separates the scorers from random choice.** At 30% it did. At 10% the differences between seeds are
+  much larger.
+- Backward transfer was exactly 0 in all 40 runs. This checks the freezing code; it is not a result.
+- Limits: 2 tasks, one network, 5 seeds. All 40 R3 recoveries stopped at the limit of 100 passes while accuracy was still
+  rising (2 to 3 points between pass 50 and 100), so R3 is underestimated here, and the gap might shrink further with longer
+  retraining.
+
+## Next
+- [ ] Follow the rule and add seeds 47 to 51 with R3, then judge all 10 seeds together and stop there. If the seeds vary as
+      much as now, the interval would be about ±0.9 points. That can show whether random choice is behind at all, but it will
+      not settle the 1-point limit if the true difference is close to 1 point.
+- [ ] Decide with the supervisors whether the main experiment should focus on recovery, since recovery changed accuracy by about
+      27 points here and the choice of units by about 1.
+- [ ] Decide how long R3 should retrain in the main experiment, because the length changes how much the choice of units matters.
+
 # 2026-12-30 — Conv6Net pilot completed: scoring beats random choice, PGI's real directions do no better than random ones, and the choice of units hardly matters once they are retrained
 Study: asfs-hard-freezing · Author: Ravindu Wanigasooriya · Host: kaggle (2 × Tesla T4) · Commit: 782f153 (25 new runs) and aa05b95 (35 earlier runs) · Runs: 20261228-, 20261229- and 20261230-*-kaggle-sc10-conv6net-r03-* (60 runs)
 
